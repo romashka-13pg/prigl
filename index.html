@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Роман & Дарья — Приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* ===== ОСНОВА ===== */
+body {
+  margin: 0;
+  font-family: 'Great Vibes', cursive;
+  background: url('фон.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ===== КОНВЕРТ ===== */
+.envelope-container {
+  width: 320px;
+  height: 220px;
+  margin: 120px auto;
+  perspective: 1000px;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.envelope-container:hover {
+  box-shadow: 0 0 20px rgba(91,140,90,0.7);
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: rgba(245,241,231,0.95);
+  transform-origin: top;
+  transition: transform 1s ease, box-shadow 1s ease;
+  z-index: 2;
+}
+.envelope.open .envelope-flap {
+  transform: rotateX(-180deg);
+  box-shadow: 0 0 60px rgba(255,255,255,0.9);
+}
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.55);
+  border-radius: 0 0 18px 18px;
+}
+
+/* ===== ПОДСКАЗКА ===== */
+.envelope-hint {
+  text-align:center;
+  font-size:1.1em;
+  color:#5B8C5A;
+  margin-top:10px;
+}
+
+/* ===== ПОЯВЛЕНИЕ ПРИГЛАШЕНИЯ ===== */
+.invitation-wrapper {
+  opacity: 0;
+  transform: translateY(80px) scale(0.96);
+  filter: blur(10px);
+  transition: all 1.2s ease;
+}
+.invitation-wrapper.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ===== СЕКЦИИ ===== */
+.invitation {
+  display: none;
+  max-width: 720px;
+  margin: auto;
+}
+section {
+  position: relative;
+  margin: 40px 20px;
+  padding: 40px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.75);
+  border-radius: 20px;
+}
+section * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== ТЕКСТ ===== */
+h1, h2 {
+  text-align: center;
+  color: #5B8C5A;
+}
+h1 { font-size: 2.6em; }
+h2 { font-size: 1.9em; }
+p, li {
+  font-size: 1.2em;
+  text-align: center;
+}
+
+/* ===== ФОТО ===== */
+.photo img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  margin: 20px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.gallery div {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== ДРЕСС-КОД ===== */
+.dresscode-colors {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dresscode-colors div {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #aaa;
+}
+.color-pink { background:#FADADD; }
+.color-blue { background:#CDE7F0; }
+.color-green { background:#DFF5E3; }
+.color-beige { background:#F5F1E7; }
+.color-brown { background:#D2B48C; }
+.color-burgundy { background:#800020; }
+
+/* ===== RSVP ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+input, textarea, button {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+button {
+  background: #5B8C5A;
+  color: #fff;
+  font-size: 1.3em;
+  border: none;
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+@media (max-width: 768px) {
+  h1 { font-size: 2.2em; }
+  h2 { font-size: 1.6em; }
+  p, li { font-size: 1em; }
+  .photo img { width: 200px; height: 200px; }
+  .gallery div { width: 140px; height: 140px; }
+}
+@media (max-width: 480px) {
+  section {
+    margin: 20px 10px;
+    padding: 20px 10px;
+  }
+  .envelope-container {
+    width: 260px;
+    height: 180px;
+    margin: 80px auto;
+  }
+  .photo img { width: 160px; height: 160px; }
+  .gallery div { width: 120px; height: 120px; }
+  button, input, textarea {
+    font-size: 1em;
+  }
+  h1 { font-size: 2em; }
+  h2 { font-size: 1.4em; }
+  p, li { font-size: 0.95em; line-height: 1.4em; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="музыка.mp3">
+</audio>
+<audio id="openSound">
+  <source src="openSound.mp3">
+</audio>
+
+<div class="envelope-container">
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+    <div class="envelope-body"></div>
+  </div>
+  <p class="envelope-hint">Нажмите на конверт, чтобы открыть приглашение</p>
+</div>
+
+<div class="invitation-wrapper" id="wrapper">
+<div class="invitation" id="invitation">
+
+<!-- ПРИВЕТСТВИЕ -->
+<section>
+<h1>Дорогие друзья!</h1>
+<p>
+Это приглашение специально создано, чтобы вы все без исключения прибыли 11 апреля
+на наше скромное мероприятие, которое в народе называется <b>СВАДЬБА</b>.
+</p>
+<p>
+Если вы его получили — значит, вы выиграли в лотерею.
+Этот праздник в нашей жизни будет единственным,
+и мы посчитали вас достойными.
+</p>
+</section>
+
+<!-- ЖЕНИХ / НЕВЕСТА -->
+<section>
+<div class="photo"><img src="жених.jpg"><p>Роман</p></div>
+<div class="photo"><img src="невеста.jpg"><p>Дарья</p></div>
+</section>
+
+<!-- ПРОГРАММА -->
+<section>
+<h2>Программа дня на 11.04.26</h2>
+<ul>
+<li>11:00 — ЗАГС, г. Владивосток, ул. Печорская, д. 8</li>
+<li>12:00–14:00 — фотосессия</li>
+<li>18:00 — фуршет в загородном домике, пос. Трудовое, СНТ Актинидия 319</li>
+<li>23:00 — завершение празднования</li>
+</ul>
+</section>
+
+<!-- ДРЕСС-КОД -->
+<section>
+<h2>Дресс-код</h2>
+<p>Пастельные тона на росписи, свободный стиль на банкете, пожалуйста одевайтесь теплее</p>
+<div class="dresscode-colors">
+<div class="color-pink"></div>
+<div class="color-blue"></div>
+<div class="color-green"></div>
+<div class="color-beige"></div>
+<div class="color-brown"></div>
+<div class="color-burgundy"></div>
+</div>
+</section>
+
+<!-- СОВМЕСТНЫЕ ФОТО -->
+<section>
+<h2>Наши моменты</h2>
+<div class="gallery">
+<div><img src="совместное1.jpg"></div>
+<div><img src="совместное2.jpg"></div>
+<div><img src="совместное3.jpg"></div>
+</div>
+</section>
+
+<!-- ПОДАРКИ -->
+<section>
+<p>
+Не ломайте голову над подарком — мы будем рады
+вашим пожеланиям в конвертах.
+</p>
+</section>
+
+<!-- ЖДЁМ ВАС -->
+<section>
+<h2>Мы вас ждём!</h2>
+<p>
+Спасибо за внимание! Мы будем очень рады видеть каждого из вас.
+</p>
+<p>
+Просим вас принести с собой радость и веселье в своей душе — ведь большего нам и не нужно.
+</p>
+</section>
+
+<!-- RSVP -->
+<section>
+<h2>Анкета</h2>
+<p>Пожалуйста, подтвердите своё присутствие до 25.03.26</p>
+<form id="rsvpForm">
+<input name="name" placeholder="Имя и фамилия" required>
+
+<label><input type="radio" name="attendance" value="Да" required> Смогу присутствовать</label>
+<label><input type="radio" name="attendance" value="Нет"> Не смогу</label>
+<label><input type="radio" name="attendance" value="Плюс один"> Со мной +1</label>
+
+<label>Алкоголь:</label>
+<label><input type="checkbox" name="alcohol" value="Вино"> Вино</label>
+<label><input type="checkbox" name="alcohol" value="Шампанское"> Шампанское</label>
+<label><input type="checkbox" name="alcohol" value="Крепкий алкоголь"> Крепкий</label>
+
+<label>Блюда:</label>
+<label><input type="checkbox" name="food" value="Мясо"> Мясо</label>
+<label><input type="checkbox" name="food" value="Рыба"> Рыба</label>
+<label><input type="checkbox" name="food" value="Вегетарианские"> Вегетарианские</label>
+
+<textarea name="wishes" placeholder="Ваши пожелания"></textarea>
+<button type="submit">Отправить</button>
+</form>
+</section>
+
+</div>
+</div>
+
+<script>
+const envelope = document.getElementById('envelope');
+const invitation = document.getElementById('invitation');
+const wrapper = document.getElementById('wrapper');
+const music = document.getElementById('music');
+const openSound = document.getElementById('openSound');
+
+envelope.onclick = () => {
+  envelope.classList.add('open');
+  openSound.play().catch(()=>{});
+  setTimeout(() => {
+    invitation.style.display = 'block';
+    wrapper.classList.add('show');
+    music.play().catch(()=>{});
+    reveal();
+  }, 900);
+};
+
+function reveal() {
+  document.querySelectorAll('section').forEach(s => {
+    if (s.getBoundingClientRect().top < window.innerHeight - 50) {
+      s.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', reveal);
+
+/* ===== TELEGRAM BOT ===== */
+const TOKEN = "8268056921:AAGBbWD6mdTrTqrJeVdHeeAgWlLB-l02xJM";
+const CHAT_ID = "1046621509";
+
+document.getElementById("rsvpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+
+  const msg = `💌 Анкета
+Имя: ${f.name.value}
+Присутствие: ${f.attendance.value}
+Алкоголь: ${[...f.querySelectorAll('[name=alcohol]:checked')].map(i=>i.value).join(', ')}
+Блюда: ${[...f.querySelectorAll('[name=food]:checked')].map(i=>i.value).join(', ')}
+Пожелания: ${f.wishes.value}`;
+
+  fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+  }).then(r => {
+    if(r.ok) alert("Спасибо! Ответ отправлен ❤️");
+    else alert("Ошибка отправки");
+  }).catch(()=>alert("Ошибка соединения"));
+
+  f.reset();
+});
+</script>
+
+</body>
+</html>
